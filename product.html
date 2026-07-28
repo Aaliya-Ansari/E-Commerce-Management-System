@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>AFA Store | Product Details</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial;
+margin:20px;
+background:linear-gradient(to right,#0a9b86,#0d6e8a);
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+background:white;
+padding:15px 25px;
+border-radius:12px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0px 4px 12px rgba(0,0,0,0.2);
+margin-bottom:30px;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#0a9b86;
+}
+
+.nav-links a{
+text-decoration:none;
+margin:0 12px;
+font-size:17px;
+font-weight:bold;
+color:#333;
+}
+
+.nav-links a:hover{
+color:#0a9b86;
+}
+
+/* ================= PRODUCT ================= */
+
+.product-detail{
+background:white;
+max-width:950px;
+margin:auto;
+padding:35px;
+border-radius:25px;
+box-shadow:0px 8px 20px rgba(0,0,0,0.25);
+display:flex;
+gap:35px;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.product-image img{
+width:320px;
+height:320px;
+object-fit:cover;
+border-radius:20px;
+}
+
+.product-info{
+flex:1;
+}
+
+h2{
+font-size:38px;
+color:#333;
+}
+
+.price{
+font-size:28px;
+font-weight:bold;
+color:#0a9b86;
+}
+
+.description{
+color:#555;
+line-height:1.6;
+margin-bottom:20px;
+}
+
+input{
+padding:10px;
+width:80px;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+/* BUTTONS */
+
+button{
+background:#0a9b86;
+color:white;
+border:none;
+padding:12px 24px;
+border-radius:30px;
+cursor:pointer;
+margin-top:10px;
+font-weight:bold;
+}
+
+button:hover{
+background:#085f52;
+}
+
+.buy{
+background:#1e2f4f;
+}
+
+.buy:hover{
+background:#0f1c33;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div class="logo">AFA Store</div>
+
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="categories/books.html">Categories</a>
+<a href="cart.html">Cart</a>
+<a href="login.html">Login</a>
+<a href="profile.html">Profile</a>
+</div>
+
+</div>
+
+<!-- PRODUCT -->
+
+<div class="product-detail">
+
+<div class="product-image">
+<img id="img" src="">
+</div>
+
+<div class="product-info">
+
+<h2 id="name"></h2>
+
+<p class="price" id="price"></p>
+
+<p class="description" id="desc"></p>
+
+<label>Quantity:</label>
+<input type="number" value="1" min="1">
+
+<br>
+
+<button onclick="addToCart()">Add to Cart</button>
+<button class="buy">Buy Now</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* ================= PRODUCTS DATABASE ================= */
+
+const products = {
+
+phone: {
+name: "Smartphone",
+price: "$300",
+desc: "Fast processor, high-quality camera, long battery life.",
+image: "IMGS/phone.jpg"
+},
+
+laptop: {
+name: "Laptop",
+price: "$800",
+desc: "High performance HP laptop for work and study.",
+image: "IMGS/laptop.jpg"
+},
+
+book1: {
+name: "Programming Book",
+price: "$30",
+desc: "Learn programming from beginner to advanced level.",
+image: "IMGS/book.jpg"
+},
+
+jacket: {
+name: "Winter Jacket",
+price: "$120",
+desc: "Warm, stylish and comfortable jacket.",
+image: "IMGS/jacket.jpg"
+}
+
+};
+
+/* ================= GET PRODUCT FROM URL ================= */
+
+const params = new URLSearchParams(window.location.search);
+const id = params.get("item");
+
+const product = products[id];
+
+/* ================= SHOW DATA ================= */
+
+if(product){
+document.getElementById("name").innerText = product.name;
+document.getElementById("price").innerText = product.price;
+document.getElementById("desc").innerText = product.desc;
+document.getElementById("img").src = product.image;
+}
+
+/* ================= CART FUNCTION ================= */
+
+function addToCart(){
+alert(product.name + " added to cart");
+}
+
+</script>
+
+</body>
+</html>

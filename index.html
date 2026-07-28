@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My E-Commerce Store</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:20px;
+background: linear-gradient(to right, #0a9b86, #0d6e8a);
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+background-color: white;
+padding: 15px 25px;
+border-radius: 12px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+margin-bottom: 25px;
+}
+
+.logo{
+font-size: 28px;
+font-weight: bold;
+color: #0a9b86;
+}
+
+.nav-links a{
+text-decoration: none;
+margin: 0 12px;
+font-size: 17px;
+font-weight: bold;
+color: #333;
+transition: 0.3s;
+}
+
+.nav-links a:hover{
+color: #0a9b86;
+}
+
+/* ================= PRODUCTS ================= */
+
+.products{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+.product{
+background-color: white;
+border-radius: 15px;
+padding:15px;
+text-align:center;
+box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+transition: 0.3s;
+}
+
+.product:hover{
+transform: translateY(-5px);
+}
+
+.product img{
+width:150px;
+height:150px;
+object-fit:cover;
+border-radius: 8%;
+margin-bottom: 10px;
+}
+
+.product h4{
+font-size: 22px;
+margin-bottom: 10px;
+}
+
+.product p{
+font-size: 18px;
+font-weight: bold;
+color: #0a9b86;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn{
+display: inline-block;
+margin-top: 10px;
+padding: 10px 18px;
+background-color: #0a9b86;
+color: white;
+text-decoration: none;
+border-radius: 8px;
+font-weight: bold;
+transition: 0.3s;
+}
+
+.btn:hover{
+background-color: #085f52;
+}
+
+/* ================= HEADINGS ================= */
+
+h1{
+color: white;
+font-size: 42px;
+}
+
+h2,p,h3{
+color: white;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<div class="navbar">
+
+<div class="logo">AFA Store</div>
+
+<div class="nav-links">
+<a href="Home.html">Home</a>
+<a href="Product Categories.html">Categories</a>
+<a href="cart.html">Cart</a>
+<a href="Login.html">Login</a>
+<a href="userprofile.html">Profile</a>
+</div>
+
+</div>
+
+<br>
+
+<h1><center> AFA Store </center></h1>
+
+<hr>
+
+<center>
+<h2>Welcome to our AFA store</h2>
+<p>Browse our products and shop online.</p>
+</center>
+
+<h3>Featured Products</h3>
+
+<div class="products">
+
+<div class="product">
+<h4>Smartphone</h4>
+<img src="C:\Users\aaliy\Pictures\download.jpg">
+<p>Price: $500</p>
+<a class="btn" href="product.html">View Product</a>
+</div>
+
+<div class="product">
+<h4>Laptop</h4>
+<img src="C:\Users\aaliy\Pictures\laptop.jpg">
+<p>Price: $800</p>
+<a class="btn" href="Product Details.html">View Product</a>
+</div>
+
+<div class="product">
+<h4>Tablet</h4>
+<img src="C:\Users\aaliy\Pictures\tablet.jpg">
+<p>Price: $450</p>
+<a class="btn" href="Product Details.html">View Product</a>
+</div>
+
+<div class="product">
+<h4>Watch</h4>
+<img src="C:\Users\aaliy\Pictures\watch.jpg">
+<p>Price: $300</p>
+<a class="btn" href="product details\Smartwatch.html">View Product</a>
+</div>
+
+<div class="product">
+<h4>Toy Car</h4>
+<img src="C:\Users\aaliy\Pictures\toy car.jpg">
+<p>Price: $150</p>
+<a class="btn" href="Product Details.html">View Product</a>
+</div>
+
+<div class="product">
+<h4>Pen</h4>
+<img src="C:\Users\aaliy\Pictures\pen.jpg">
+<p>Price: $100</p>
+<a class="btn" href="Product Details.html">View Product</a>
+</div>
+
+<div class="product">
+<h4>Bag</h4>
+<img src="C:\Users\aaliy\Pictures\bag.jpg">
+<p>Price: $200</p>
+<a class="btn" href="Product Details.html">View Product</a>
+</div>
+
+<div class="product">
+<h4>Shoes</h4>
+<img src="C:\Users\aaliy\Pictures\shoes.jpg">
+<p>Price: $250</p>
+<a class="btn" href="product details\RunShoe.html">View Product</a>
+</div>
+
+</div>
+
+</body>
+</html>

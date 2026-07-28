@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>AFA Store | Register & Sign In</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <link rel="stylesheet"
+    href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script> 
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial;
+margin:20px;
+background:linear-gradient(to right,#0a9b86,#0d6e8a);
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+background:white;
+padding:15px 25px;
+border-radius:12px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0px 4px 12px rgba(0,0,0,0.2);
+margin-bottom:30px;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#0a9b86;
+}
+
+.nav-links a{
+text-decoration:none;
+margin:0 12px;
+font-size:17px;
+font-weight:bold;
+color:#333;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:#0a9b86;
+}
+
+/* ================= MAIN CONTAINER ================= */
+
+.container{
+max-width:1280px;
+width:100%;
+display:flex;
+gap:28px;
+flex-wrap:wrap;
+justify-content:center;
+margin:auto;
+}
+
+/* ================= BOX ================= */
+
+.box{
+flex:1;
+min-width:320px;
+background:white;
+border-radius:25px;
+box-shadow:0px 8px 20px rgba(0,0,0,0.2);
+padding:28px;
+transition:0.3s;
+}
+
+.box:hover{
+transform:translateY(-5px);
+}
+
+h2{
+text-align:center;
+font-size:30px;
+margin-top:0;
+margin-bottom:20px;
+color:#0a9b86;
+}
+
+/* ================= INPUTS ================= */
+
+input{
+width:100%;
+padding:12px 16px;
+margin:8px 0 4px 0;
+border:1px solid #ccc;
+border-radius:25px;
+font-size:15px;
+outline:none;
+transition:0.3s;
+}
+
+input:focus{
+border-color:#0a9b86;
+box-shadow:0 0 8px rgba(10,155,134,0.4);
+}
+
+/* ================= ERROR ================= */
+
+.error{
+color:red;
+font-size:13px;
+margin-left:12px;
+margin-bottom:10px;
+}
+
+/* ================= BUTTON ================= */
+
+button{
+background:#0a9b86;
+border:none;
+color:white;
+padding:12px 20px;
+margin-top:12px;
+border-radius:30px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+width:100%;
+}
+
+button:hover{
+background:#085f52;
+}
+
+/* ================= PASSWORD INFO ================= */
+
+.password-note{
+font-size:13px;
+color:#333;
+background:#eef6f5;
+padding:12px;
+border-radius:18px;
+margin-top:10px;
+}
+
+/* ================= CAROUSEL ================= */
+
+.carousel-img{
+width:100%;
+height:260px;
+object-fit:cover;
+border-radius:20px;
+margin:8px 0 16px 0;
+box-shadow:0px 4px 15px rgba(0,0,0,0.3);
+}
+
+.button-group{
+display:flex;
+gap:12px;
+}
+
+.button-group button{
+width:100%;
+}
+
+/* ================= NOTES ================= */
+
+.signin-note{
+text-align:center;
+margin-top:18px;
+font-size:14px;
+color:#333;
+}
+
+.signin-note a{
+color:#0a9b86;
+font-weight:bold;
+text-decoration:none;
+cursor:pointer;
+}
+
+.mock-creds{
+font-size:12px;
+text-align:center;
+background:#eef6f5;
+border-radius:20px;
+padding:8px;
+margin-top:15px;
+color:#0a9b86;
+font-weight:bold;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:700px){
+
+.container{
+flex-direction:column;
+}
+
+.navbar{
+flex-direction:column;
+gap:10px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<div class="navbar">
+
+<div class="logo">AFA Store</div>
+
+<div class="nav-links">
+<a href="Home.html">Home</a>
+<a href="Product Categories.html">Categories</a>
+<a href="cart.html">Cart</a>
+<a href="Login.html">Login</a>
+<a href="userprofile.html">Profile</a>
+</div>
+
+</div>
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<div class="container">
+
+    <!-- ================= REGISTER ================= -->
+
+    <div class="box">
+
+        <h2>AFA Registration</h2>
+
+        <form id="form" novalidate>
+
+            <input type="text" id="name"
+            placeholder="Full Name">
+
+            <div id="nameError" class="error"></div>
+
+            <input type="email" id="email"
+            placeholder="Email Address">
+
+            <div id="emailError" class="error"></div>
+
+            <input type="password" id="password"
+            placeholder="Create Password">
+
+            <div id="passError" class="error"></div>
+
+            <div class="password-note">
+            Password must contain uppercase, lowercase,
+            number and special character
+            </div>
+
+            <button type="submit">Register</button>
+
+        </form>
+
+    </div>
+
+    <!-- ================= LOGIN ================= -->
+
+    <div class="box">
+
+        <h2>Sign In</h2>
+
+        <form id="signinForm" novalidate>
+
+            <input type="email"
+            id="signinEmail"
+            placeholder="Email Address">
+
+            <div id="signinEmailError"
+            class="error"></div>
+
+            <input type="password"
+            id="signinPassword"
+            placeholder="Password">
+
+            <div id="signinPassError"
+            class="error"></div>
+
+            <button type="submit">Login</button>
+
+            <div class="signin-note">
+                Don't have an account?
+                <a id="switchToRegister">
+                Register Here
+                </a>
+            </div>
+
+        </form>
+
+        <div class="mock-creds">
+            Demo: email@example.com / Pass@1234Demo
+        </div>
+
+    </div>
+
+    <!-- ================= CAROUSEL ================= -->
+
+    <div class="box">
+
+        <h2>AFA Store Gallery</h2>
+
+        <img id="slider"
+        class="carousel-img"
+        src="IMGS/laptop.jpg">
+
+        <div class="button-group">
+            <button onclick="play()">Play</button>
+            <button onclick="pause()">Pause</button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= DIALOG BOXES ================= -->
+
+<div id="dialog" style="display:none;">
+<p>Registration Successful!</p>
+</div>
+
+<div id="signinDialog"
+style="display:none;"
+title="Authentication">
+
+<p id="signinDialogMsg"></p>
+
+</div>
+
+<script>
+
+$(document).ready(function () {
+
+    $(".error").hide();
+
+    // ================= REGISTER FORM =================
+
+    $("#form").submit(function (e) {
+
+        e.preventDefault();
+
+        let name = $("#name").val().trim();
+
+        let email = $("#email").val().trim();
+
+        let password = $("#password").val();
+
+        let valid = true;
+
+        // NAME VALIDATION
+
+        if (name === "") {
+
+            $("#nameError")
+            .text("Name is required")
+            .show();
+
+            valid = false;
+        }
+
+        else if (!/^[A-Za-z\s]+$/.test(name)) {
+
+            $("#nameError")
+            .text("Only alphabets allowed")
+            .show();
+
+            valid = false;
+        }
+
+        else{
+            $("#nameError").hide();
+        }
+
+        // EMAIL VALIDATION
+
+        let emailPattern =
+        /^[^\s@]+@[^\s@]+\.com$/;
+
+        if (email === "") {
+
+            $("#emailError")
+            .text("Email is required")
+            .show();
+
+            valid = false;
+        }
+
+        else if (!emailPattern.test(email)) {
+
+            $("#emailError")
+            .text("Enter valid email")
+            .show();
+
+            valid = false;
+        }
+
+        else{
+            $("#emailError").hide();
+        }
+
+        // PASSWORD VALIDATION
+
+        let passErrors = [];
+
+        if(password.length < 8){
+            passErrors.push("Minimum 8 characters");
+        }
+
+        if(!/[A-Z]/.test(password)){
+            passErrors.push("One uppercase letter");
+        }
+
+        if(!/[a-z]/.test(password)){
+            passErrors.push("One lowercase letter");
+        }
+
+        if(!/[0-9]/.test(password)){
+            passErrors.push("One number required");
+        }
+
+        if(!/[!@#$%^&*]/.test(password)){
+            passErrors.push("One special character");
+        }
+
+        if(passErrors.length > 0){
+
+            $("#passError")
+            .html(passErrors.join("<br>"))
+            .show();
+
+            valid = false;
+        }
+
+        else{
+            $("#passError").hide();
+        }
+
+        // SUCCESS
+
+        if(valid){
+
+            $("#dialog").dialog({
+
+                modal:true,
+
+                title:"Registration Successful",
+
+                buttons:{
+                    "OK": function(){
+                        $(this).dialog("close");
+                    }
+                }
+
+            });
+
+            $("#form")[0].reset();
+        }
+
+    });
+
+    // ================= LOGIN FORM =================
+
+    $("#signinForm").submit(function(e){
+
+        e.preventDefault();
+
+        let loginEmail =
+        $("#signinEmail").val().trim();
+
+        let loginPassword =
+        $("#signinPassword").val();
+
+        let loginValid = true;
+
+        let emailPattern =
+        /^[^\s@]+@[^\s@]+\.com$/;
+
+        $("#signinEmailError").hide();
+        $("#signinPassError").hide();
+
+        // EMAIL
+
+        if(loginEmail === ""){
+
+            $("#signinEmailError")
+            .text("Email is required")
+            .show();
+
+            loginValid = false;
+        }
+
+        else if(!emailPattern.test(loginEmail)){
+
+            $("#signinEmailError")
+            .text("Enter valid email")
+            .show();
+
+            loginValid = false;
+        }
+
+        // PASSWORD
+
+        if(loginPassword === ""){
+
+            $("#signinPassError")
+            .text("Password is required")
+            .show();
+
+            loginValid = false;
+        }
+
+        // SUCCESS
+
+        if(loginValid){
+
+            $("#signinDialogMsg")
+            .text("Welcome! Login successful");
+
+            $("#signinDialog").dialog({
+
+                modal:true,
+
+                title:"Login Successful",
+
+                buttons:{
+                    "OK": function(){
+                        $(this).dialog("close");
+                    }
+                }
+
+            });
+
+            $("#signinForm")[0].reset();
+        }
+
+    });
+
+    // ================= REGISTER LINK =================
+
+    $("#switchToRegister").click(function(){
+
+        $('html, body').animate({
+
+            scrollTop:
+            $(".box:first").offset().top
+
+        }, 500);
+
+        $("#name").focus();
+
+    });
+
+});
+
+// ================= CAROUSEL =================
+
+const images = [
+
+"IMGS/laptop.jpg",
+
+"IMGS/watch.jpg",
+
+"IMGS/shoes.jpg"
+
+];
+
+let index = 0;
+
+let slider =
+document.getElementById("slider");
+
+let autoSlide =
+setInterval(changeImage,2500);
+
+// CHANGE IMAGE
+
+function changeImage(){
+
+    index++;
+
+    if(index >= images.length){
+        index = 0;
+    }
+
+    slider.src = images[index];
+}
+
+// PLAY
+
+function play(){
+
+    clearInterval(autoSlide);
+
+    autoSlide =
+    setInterval(changeImage,2500);
+}
+
+// PAUSE
+
+function pause(){
+
+    clearInterval(autoSlide);
+}
+
+</script>
+
+</body>
+</html>>
